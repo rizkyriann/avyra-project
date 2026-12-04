@@ -1,0 +1,295 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String     @id @default(cuid())
+  email         String     @unique
+  name          String?
+  image         String?
+  role          Role       @default(USER)
+  emailVerified DateTime?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+  accounts      Account[]
+  auditLogs     AuditLog[] @relation("AdminAuditLogs")
+  profiles      Profile[]
+  recipes       Recipe[]
+  sessions      Session[]
+  foods         Food[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model Profile {
+  id             String          @id @default(cuid())
+  userId         String
+  name           String
+  photoUrl       String?
+  gender         Gender          @default(UNSPECIFIED)
+  birthDate      DateTime?
+  heightCm       Float?
+  weightKg       Float?
+  activityLevel  ActivityLevel   @default(MODERATE)
+  isSelf         Boolean         @default(false)
+  deletedAt      DateTime?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  mealLogs       MealLog[]
+  nutritionGoals NutritionGoal[]
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  weightLogs     WeightLog[]
+
+  @@index([userId])
+}
+
+model WeightLog {
+  id         String   @id @default(cuid())
+  profileId  String
+  weightKg   Float
+  recordedAt DateTime @default(now())
+  profile    Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@index([profileId, recordedAt])
+}
+
+model FoodCategory {
+  id        String    @id @default(cuid())
+  name      String    @unique
+  deletedAt DateTime?
+  foods     Food[]
+}
+
+model Food {
+  id            String             @id @default(cuid())
+  name          String
+  categoryId    String
+  servingType   String
+  servingWeight Float
+  calories      Float
+  protein       Float
+  carbs         Float
+  fat           Float
+  fiber         Float              @default(0)
+  sugar         Float              @default(0)
+  sodium        Float              @default(0)
+  description   String?
+  deletedAt     DateTime?
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+  category      FoodCategory       @relation(fields: [categoryId], references: [id])
+  mealItems     MealItem[]
+  recipeItems   RecipeIngredient[]
+  user          User?              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId        String?
+
+  @@index([name])
+  @@index([categoryId])
+  @@index([userId])
+}
+
+model Recipe {
+  id                   String                @id @default(cuid())
+  userId               String?
+  name                 String
+  photoUrl             String?
+  description          String?
+  importArtifactId     String?               @unique
+  sourceTitle          String?
+  sourceInstructions   String?
+  sourceRawText        String?
+  sourceSiteName       String?
+  sourceUrl            String?
+  sourceServingsText   String?
+  sourceFetchedAt      DateTime?
+  sourceContentHash    String?
+  sourceSnapshotStatus RecipeSourceStatus    @default(NONE)
+  nutritionIsEstimated Boolean               @default(false)
+  nutritionSource      RecipeNutritionSource @default(FOOD_DATABASE)
+  nutritionConfidence  Float?
+  nutritionNote        String?
+  totalServings        Int?
+  cookedWeightGrams    Float?
+  caloriesPerServe     Float
+  proteinPerServe      Float
+  carbsPerServe        Float
+  fatPerServe          Float
+  caloriesPer100g      Float
+  proteinPer100g       Float
+  carbsPer100g         Float
+  fatPer100g           Float
+  deletedAt            DateTime?
+  createdAt            DateTime              @default(now())
+  updatedAt            DateTime              @updatedAt
+  fiberPer100g         Float
+  fiberPerServe        Float
+  sodiumPer100g        Float
+  sodiumPerServe       Float
+  sugarPer100g         Float
+  sugarPerServe        Float
+  mealItems            MealItem[]
+  user                 User?                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  ingredients          RecipeIngredient[]
+
+  @@index([userId])
+}
+
+model RecipeIngredient {
+  id                String  @id @default(cuid())
+  recipeId          String
+  foodId            String?
+  weightGrams       Float?
+  position          Int
+  sourceText        String?
+  normalizedName    String?
+  quantityText      String?
+  weightIsEstimated Boolean @default(false)
+  food              Food?   @relation(fields: [foodId], references: [id])
+  recipe            Recipe  @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+
+  @@unique([recipeId, position])
+  @@index([recipeId])
+}
+
+model MealLog {
+  id        String     @id @default(cuid())
+  profileId String
+  date      DateTime   @db.Date
+  mealType  MealType
+  createdAt DateTime   @default(now())
+  items     MealItem[]
+  profile   Profile    @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@unique([profileId, date, mealType])
+  @@index([profileId, date])
+}
+
+model MealItem {
+  id            String   @id @default(cuid())
+  mealLogId     String
+  foodId        String?
+  recipeId      String?
+  quantityGrams Float
+  calories      Float
+  protein       Float
+  carbs         Float
+  fat           Float
+  fiber         Float
+  sugar         Float
+  sodium        Float
+  createdAt     DateTime @default(now())
+  food          Food?    @relation(fields: [foodId], references: [id], onDelete: SetNull)
+  mealLog       MealLog  @relation(fields: [mealLogId], references: [id], onDelete: Cascade)
+  recipe        Recipe?  @relation(fields: [recipeId], references: [id], onDelete: SetNull)
+
+  @@index([mealLogId])
+}
+
+model NutritionGoal {
+  id            String        @id @default(cuid())
+  profileId     String
+  objective     GoalObjective @default(MAINTAIN)
+  calories      Float
+  protein       Float
+  carbs         Float
+  fat           Float
+  effectiveFrom DateTime      @default(now())
+  effectiveTo   DateTime?
+  profile       Profile       @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@index([profileId, effectiveFrom])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  adminId    String
+  action     String
+  entityType String
+  entityId   String
+  diff       Json?
+  createdAt  DateTime @default(now())
+  admin      User     @relation("AdminAuditLogs", fields: [adminId], references: [id])
+
+  @@index([createdAt, id])
+  @@index([entityType, entityId])
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum RecipeSourceStatus {
+  NONE
+  ORIGINAL
+  MODIFIED
+}
+
+enum RecipeNutritionSource {
+  FOOD_DATABASE
+  AI_ESTIMATED
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  UNSPECIFIED
+}
+
+enum ActivityLevel {
+  SEDENTARY
+  LIGHT
+  MODERATE
+  ACTIVE
+  VERY_ACTIVE
+}
+
+enum MealType {
+  BREAKFAST
+  LUNCH
+  DINNER
+  SNACK
+}
+
+enum GoalObjective {
+  LOSE
+  MAINTAIN
+  GAIN
+}

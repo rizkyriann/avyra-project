@@ -1,0 +1,20 @@
+.nutrilog-3d-button.aws-btn--success {
+  --button-success-color: var(--primary);
+  --button-success-color-dark: color-mix(in srgb, var(--primary) 70%, black);
+  --button-success-color-light: var(--primary-foreground);
+  --button-success-color-hover: color-mix(in srgb, var(--primary) 88%, black);
+}
+
+.nutrilog-3d-button.aws-btn--secondary {
+  --button-secondary-color: var(--card);
+  --button-secondary-color-dark: color-mix(in srgb, var(--primary) 35%, white);
+  --button-secondary-color-light: var(--foreground);
+  --button-secondary-color-hover: color-mix(in srgb, var(--primary) 8%, white);
+}
+
+.nutrilog-3d-button.aws-btn--danger {
+  --button-danger-color: var(--danger);
+  --button-danger-color-dark: color-mix(in srgb, var(--danger) 70%, black);
+  --button-danger-color-light: #ffffff;
+  --button-danger-color-hover: color-mix(in srgb, var(--danger) 88%, black);
+}

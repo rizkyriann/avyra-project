@@ -1,0 +1,34 @@
+# Preserve the old ignore directory outside the deployment.
+vercelignore/
+
+# Reports, documentation, and local tooling not needed by the production build.
+BUILD_TEST_REPORT.md
+build.log
+calendar/
+color.txt
+css-navbar.txt
+demo-dashboard-plan.txt
+dev.log
+docs/
+e2e/
+full-build.log
+NutriLog-PRD-Review.docx
+NutriLog-QA-Test-Plan.md
+NutriLog-QA-Test.docx
+playwright-report/
+QA_REPORT_SUMMARY.txt
+QA_TEST_COVERAGE_ANALYSIS.md
+QA_TEST_REPORT_2026-08-05.md
+QA_TESTING_ACTION_ITEMS.md
+QA_TESTING_COMPLETE.txt
+reference/
+resume-2026-07-23.txt
+resume.txt
+ROUTE_PROTECTION.md
+session-ses_023a.md
+TEST_REPORT_3.4.1.md
+TEST_REPORT_3.4.2.md
+TEST_REPORT_3.4.3.md
+test-results/
+test.css
+tools/

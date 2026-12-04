@@ -1,0 +1,577 @@
+/* postcss */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+
+  /* NutriLog Brand Colors - from design.md */
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-info: var(--info);
+
+  /* Surfaces */
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  /* Text */
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  /* Borders */
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Charts */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Spacing Scale - 8px base unit from design.md */
+  --spacing-1: 0.5rem; /* 8px */
+  --spacing-2: 1rem; /* 16px */
+  --spacing-3: 1.5rem; /* 24px */
+  --spacing-4: 2rem; /* 32px */
+  --spacing-6: 3rem; /* 48px */
+  --spacing-8: 4rem; /* 64px */
+
+  /* Border Radius - from design.md */
+  --radius-xs: 0.125rem; /* 2px */
+  --radius-sm: 0.25rem; /* 4px */
+  --radius-md: 0.5rem; /* 8px - Default for inputs/buttons */
+  --radius-lg: 0.75rem; /* 12px */
+  --radius-xl: 1rem; /* 16px - Default for cards */
+  --radius-2xl: 1.5rem; /* 24px - Large sections */
+  --radius-3xl: 1.875rem; /* 30px */
+  --radius-4xl: 2.25rem; /* 36px */
+  --radius-full: 9999px; /* Pills/Avatars */
+
+  /* Shadows - from design.md */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+:root {
+  /* NutriLog Emerald Theme */
+  --background: #ffffff; /* Emerald 50 */
+  --foreground: #022c22; /* Emerald 950 */
+  --text-primary: #021b02; /* Emerald 950 */
+  --text-secondary: #4caf50; /* Emerald 800 */
+
+  /* Brand Colors */
+  --primary: #4caf50; /* Emerald 600 */
+  --primary-foreground: #ffffff;
+  --secondary: #8ee291; /* Emerald 400 */
+  --secondary-foreground: #022c22;
+  --accent: #fbbf24; /* Amber 400 */
+  --accent-foreground: #022c22;
+
+  /* Status Colors */
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --destructive: var(--danger);
+  --destructive-foreground: #ffffff;
+  --info: #3b82f6;
+  --primary-active: #43a047; /* Emerald 700 - active/hover state */
+
+  /* Surfaces */
+  --surface: #ffffff;
+  --card: #ffffff;
+  --card-foreground: #022c22;
+  --popover: #ffffff;
+  --popover-foreground: #022c22;
+
+  /* Muted */
+  --muted: #d1f0d2;
+  --muted-foreground: #1a4724;
+
+  /* Borders */
+  --border: color-mix(in srgb, var(--primary) 22%, white);
+  --input: color-mix(in srgb, var(--primary) 22%, white);
+  --ring: #4caf50; /* Emerald 500 */
+
+  /* Charts */
+  --chart-1: #059669;
+  --chart-2: #34d399;
+  --chart-3: #fbbf24;
+  --chart-4: #3b82f6;
+  --chart-5: #ef4444;
+
+  /* Sidebar */
+  --sidebar: #ffffff;
+  --sidebar-foreground: #022c22;
+  --sidebar-primary: #059669;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #d1fae5;
+  --sidebar-accent-foreground: #022c22;
+  --sidebar-border: #a7f3d0;
+  --sidebar-ring: #10b981;
+}
+
+.dark {
+  --background: #022c22; /* Emerald 950 */
+  --foreground: #f0fdf4; /* Emerald 50 */
+  --text-primary: #f0fdf4;
+  --text-secondary: #a7f3d0; /* Emerald 200 */
+
+  --primary: #059669;
+  --primary-foreground: #ffffff;
+  --secondary: #34d399;
+  --secondary-foreground: #022c22;
+  --accent: #fbbf24;
+  --accent-foreground: #022c22;
+
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --destructive: var(--danger);
+  --destructive-foreground: #ffffff;
+  --info: #3b82f6;
+  --primary-active: #4ade80; /* Bright green - active/hover state in dark mode */
+
+  --surface: #064e3b; /* Emerald 900 */
+  --card: #064e3b;
+  --card-foreground: #f0fdf4;
+  --popover: #064e3b;
+  --popover-foreground: #f0fdf4;
+
+  --muted: color-mix(in srgb, var(--primary) 35%, #0b3a30);
+  --muted-foreground: color-mix(in srgb, var(--primary) 40%, white);
+
+  --border: color-mix(in srgb, var(--primary) 60%, #022c22);
+  --input: color-mix(in srgb, var(--primary) 60%, #022c22);
+  --ring: #10b981;
+
+  --chart-1: #059669;
+  --chart-2: #34d399;
+  --chart-3: #fbbf24;
+  --chart-4: #3b82f6;
+  --chart-5: #ef4444;
+
+  --sidebar: #064e3b;
+  --sidebar-foreground: #f0fdf4;
+  --sidebar-primary: #059669;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #065f46;
+  --sidebar-accent-foreground: #f0fdf4;
+  --sidebar-border: #065f46;
+  --sidebar-ring: #10b981;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  html {
+    @apply font-sans;
+  }
+
+  /* Typography Scale - from design.md Section 3 */
+  h1 {
+    font-size: 2rem; /* 32px - Display */
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-primary);
+  }
+
+  h2 {
+    font-size: 1.5rem; /* 24px - Section */
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--text-primary);
+  }
+
+  h3 {
+    font-size: 1.25rem; /* 20px - Subhead */
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text-primary);
+  }
+
+  body {
+    font-size: 1rem; /* 16px - Base */
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .text-sm {
+    font-size: 0.875rem; /* 14px - Small */
+    line-height: 1.5;
+  }
+
+  .text-xs {
+    font-size: 0.75rem; /* 12px - Label */
+    line-height: 1;
+  }
+
+  /* Button Typography */
+  .btn,
+  button {
+    font-size: 0.875rem; /* 14px - Button */
+    font-weight: 600;
+    line-height: 1;
+  }
+}
+
+@layer components {
+  /* Primary Button - Solid primary for main actions */
+  .btn-primary {
+    @apply bg-primary text-primary-foreground rounded-md px-4 py-2 font-semibold transition-all;
+    @apply hover:opacity-90 active:scale-95;
+    @apply focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-offset-2;
+    min-height: 44px; /* Min touch target from design.md */
+  }
+
+  /* Secondary Button - Ghost/outline */
+  .btn-secondary {
+    @apply text-text-primary border-border rounded-md border bg-transparent px-4 py-2 font-semibold transition-all;
+    @apply hover:bg-muted active:scale-95;
+    @apply focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-offset-2;
+    min-height: 44px;
+  }
+
+  /* Input - Slate 200 border, White background, Mint 500 ring on focus */
+  .input {
+    @apply border-border text-text-primary rounded-md border bg-white px-3 py-2;
+    @apply focus:ring-ring focus:border-transparent focus:ring-2 focus:outline-none;
+    @apply placeholder:text-text-secondary;
+    min-height: 44px;
+  }
+
+  /* Marketing navbar link animation */
+  .marketing-nav-link {
+    position: relative;
+    transition: all 0.3s ease;
+  }
+
+  .marketing-nav-link::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    bottom: -6px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background-color: currentColor;
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.3s ease;
+  }
+
+  .marketing-nav-link:hover {
+    transform: translateY(-3px);
+  }
+
+  .marketing-nav-link:hover::before {
+    transform: scaleY(1);
+  }
+
+  /* Card - Elevated surface with soft shadow */
+  .card {
+    @apply bg-card border-border rounded-xl border shadow-md;
+  }
+
+  /* Stat Card - lg radius */
+  .stat-card {
+    @apply bg-card border-border rounded-lg border p-4 shadow-sm;
+  }
+}
+
+.avyra-tour-popover {
+  color: var(--foreground);
+  min-width: min(300px, calc(100vw - 2rem));
+  max-width: min(340px, calc(100vw - 2rem));
+  border: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border));
+  border-radius: 1rem;
+  background: var(--card);
+  box-shadow: 0 14px 32px rgb(2 44 34 / 20%);
+}
+
+.avyra-tour-popover .driver-popover-title {
+  padding-right: 1.5rem;
+  color: var(--foreground);
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.avyra-tour-popover .driver-popover-description {
+  margin-top: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.avyra-tour-popover .driver-popover-progress-text {
+  color: var(--muted-foreground);
+  font-size: 0.6875rem;
+}
+
+.avyra-tour-popover .driver-popover-footer-btn {
+  border-color: var(--border);
+  border-radius: 0.5rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  padding: 0.45rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.avyra-tour-popover .driver-popover-prev-btn {
+  background: transparent;
+  color: var(--foreground);
+}
+
+.avyra-tour-popover .driver-popover-footer-btn:hover,
+.avyra-tour-popover .driver-popover-footer-btn:focus-visible {
+  background: var(--primary-active);
+  color: var(--primary-foreground);
+}
+
+.avyra-tour-popover .driver-popover-prev-btn:hover,
+.avyra-tour-popover .driver-popover-prev-btn:focus-visible {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+/* Indeterminate progress bar for the dashboard loading state */
+@keyframes indeterminate-bar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+.legal-page {
+  width: 100%;
+  padding: 1.5rem 1rem 3rem;
+  background: var(--background);
+}
+
+.legal-document {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+}
+
+.legal-document__accent {
+  height: 4px;
+  background: var(--primary);
+}
+
+.legal-document__body {
+  padding: 1.5rem 1.25rem 2rem;
+}
+
+.legal-document__eyebrow {
+  margin: 0 0 1.25rem;
+  color: var(--primary);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.markdown-article {
+  max-width: 900px;
+  color: var(--foreground);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.markdown-article h1 {
+  margin: 0 0 1rem;
+  color: var(--foreground);
+  font-size: clamp(1.875rem, 4vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.markdown-article h1 + p {
+  color: var(--muted-foreground);
+  font-size: 1.05rem;
+}
+
+.markdown-article h2 {
+  margin: 2.25rem 0 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--foreground);
+  font-size: 1.375rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.markdown-article h3 {
+  margin: 1.5rem 0 0.5rem;
+  color: var(--foreground);
+  font-size: 1.0625rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.markdown-article p {
+  margin: 0 0 1rem;
+}
+
+.markdown-article ul,
+.markdown-article ol {
+  margin: 0 0 1.1rem;
+  padding-left: 1.5rem;
+}
+
+.markdown-article li {
+  margin: 0.35rem 0;
+  padding-left: 0.25rem;
+}
+
+.markdown-article li::marker {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.markdown-article li > p {
+  margin: 0.25rem 0;
+}
+
+.markdown-article blockquote {
+  margin: 1.25rem 0;
+  padding: 0.875rem 1rem;
+  border-left: 3px solid var(--primary);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: color-mix(in srgb, var(--primary) 6%, var(--card));
+  color: var(--muted-foreground);
+}
+
+.markdown-article hr {
+  height: 1px;
+  margin: 2rem 0;
+  border: 0;
+  background: var(--border);
+}
+
+.markdown-article table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 1.25rem 0;
+  overflow-x: auto;
+  border-spacing: 0;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.markdown-article table th {
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--muted);
+  font-weight: 650;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.markdown-article table td {
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.markdown-article table tr:nth-child(even) {
+  background: color-mix(in srgb, var(--muted) 35%, var(--card));
+}
+
+.markdown-article code {
+  padding: 0.15em 0.35em;
+  border-radius: var(--radius-sm);
+  background: var(--muted);
+  font-size: 0.875em;
+}
+
+.markdown-article pre {
+  margin: 0 0 1rem;
+  padding: 1rem;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--muted);
+}
+
+.markdown-article pre code {
+  padding: 0;
+  background: none;
+  font-size: 0.875em;
+}
+
+.markdown-article strong {
+  font-weight: 650;
+}
+
+.markdown-article a {
+  color: var(--primary);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.markdown-article a:hover {
+  color: var(--primary-active);
+}
+
+@media (min-width: 640px) {
+  .legal-page {
+    padding: 2rem 2rem 4rem;
+  }
+
+  .legal-document__body {
+    padding: 2.5rem 3rem 3rem;
+  }
+}
