@@ -1,6 +1,5 @@
 <div align="center">
   <img src="public/avyra.svg" alt="Avyra logo" width="160" />
-  <h1>Avyra</h1>
   <p><strong>Smart nutrition tracking for individuals and families.</strong></p>
   <p>Log meals, understand your nutrition, and track daily progress in one app.</p>
 </div>
